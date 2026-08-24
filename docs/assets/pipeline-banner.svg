@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Household Energy Spark Pipeline</title>
+  <desc id="desc">A visual data flow from timestamped electricity readings through PostgreSQL and Spark to verified Parquet datasets.</desc>
+  <rect width="1200" height="320" rx="28" fill="#0b1220"/>
+  <path d="M0 66H1200M0 128H1200M0 190H1200M0 252H1200" stroke="#172033" stroke-width="1"/>
+  <path d="M80 0V320M160 0V320M240 0V320M320 0V320M400 0V320M480 0V320M560 0V320M640 0V320M720 0V320M800 0V320M880 0V320M960 0V320M1040 0V320M1120 0V320" stroke="#172033" stroke-width="1"/>
+
+  <g transform="translate(64 66)">
+    <rect width="570" height="188" rx="18" fill="#111b2e" stroke="#23324d"/>
+    <text x="34" y="48" fill="#67e8f9" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2">VERIFIED BATCH DATA ENGINEERING</text>
+    <text x="34" y="91" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="34" font-weight="700">Household Energy</text>
+    <text x="34" y="132" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="34" font-weight="700">Spark Pipeline</text>
+    <text x="34" y="166" fill="#94a3b8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16">2.1M readings  ·  PostgreSQL  ·  PySpark  ·  Parquet</text>
+  </g>
+
+  <g transform="translate(666 54)" font-family="Inter,Segoe UI,Arial,sans-serif">
+    <path d="M50 105H136M188 105H274M326 105H412" stroke="#475569" stroke-width="3" stroke-dasharray="7 7"/>
+    <path d="M126 97L138 105L126 113M264 97L276 105L264 113M402 97L414 105L402 113" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="0" y="58" width="100" height="94" rx="16" fill="#0f766e" stroke="#2dd4bf" stroke-width="2"/>
+      <path d="M20 114C30 82 39 134 50 102C61 70 69 126 80 93" fill="none" stroke="#ccfbf1" stroke-width="4" stroke-linecap="round"/>
+      <text x="50" y="174" fill="#cbd5e1" font-size="13" text-anchor="middle">SOURCE</text>
+    </g>
+    <g>
+      <ellipse cx="188" cy="76" rx="50" ry="18" fill="#312e81" stroke="#a5b4fc" stroke-width="2"/>
+      <path d="M138 76V134C138 144 160 152 188 152C216 152 238 144 238 134V76" fill="#312e81" stroke="#a5b4fc" stroke-width="2"/>
+      <ellipse cx="188" cy="134" rx="50" ry="18" fill="#312e81" stroke="#a5b4fc" stroke-width="2"/>
+      <text x="188" y="174" fill="#cbd5e1" font-size="13" text-anchor="middle">POSTGRESQL</text>
+    </g>
+    <g>
+      <rect x="276" y="58" width="100" height="94" rx="16" fill="#7c2d12" stroke="#fb923c" stroke-width="2"/>
+      <path d="M326 77L337 99L362 103L344 121L348 145L326 133L304 145L308 121L290 103L315 99Z" fill="#ffedd5"/>
+      <text x="326" y="174" fill="#cbd5e1" font-size="13" text-anchor="middle">PYSPARK</text>
+    </g>
+    <g>
+      <rect x="414" y="58" width="100" height="94" rx="16" fill="#713f12" stroke="#fbbf24" stroke-width="2"/>
+      <path d="M438 84H490M438 103H490M438 122H478" stroke="#fef3c7" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="490" cy="128" r="14" fill="#22c55e" stroke="#dcfce7" stroke-width="3"/>
+      <path d="M484 128L489 133L498 122" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="464" y="174" fill="#cbd5e1" font-size="13" text-anchor="middle">PARQUET</text>
+    </g>
+    <text x="256" y="224" fill="#64748b" font-size="14" text-anchor="middle">checksum verified · partitioned · reconciled · reproducible</text>
+  </g>
+</svg>

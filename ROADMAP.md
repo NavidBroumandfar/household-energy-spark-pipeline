@@ -28,6 +28,7 @@ Status: pending external review
 - Repeat the pipeline from a clean environment and record final evidence.
 - Improve documentation, operational recovery, and known limitations.
 - Complete the technical and personal project reflection.
+- Tag `v1.0.0` and publish the first GitHub release only after final feedback and a clean verification run.
 
 ## Portfolio extensions
 
