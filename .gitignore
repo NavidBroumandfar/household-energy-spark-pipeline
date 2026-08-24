@@ -1,0 +1,32 @@
+# Private course material and submission artifacts
+references/iu-private/
+references/project-private/
+submission/
+
+# Local agent instructions and execution notes
+AGENTS.md
+WORKPLAN.local.md
+
+# Source data and generated delivery artifacts
+data/*
+!data/.gitkeep
+output/*
+!output/.gitkeep
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Python and test artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local tooling and scratch files
+.DS_Store
+.gstack/
+tmp/

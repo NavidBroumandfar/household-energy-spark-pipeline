@@ -1,0 +1,8 @@
+**
+!.dockerignore
+!src/
+!src/**
+!tests/
+!tests/**
+!requirements.txt
+!requirements-dev.txt

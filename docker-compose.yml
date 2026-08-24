@@ -1,0 +1,162 @@
+name: household-energy-spark-pipeline
+
+x-job-environment: &job-environment
+  DB_HOST: db
+  DB_PORT: "5432"
+  DB_NAME: energy
+  DB_USER: energy_pipeline
+  DB_PASSWORD: ${APP_DB_PASSWORD:?APP_DB_PASSWORD is required}
+  LOG_LEVEL: INFO
+
+x-python-job: &python-job
+  build:
+    context: .
+    dockerfile: docker/python.Dockerfile
+  environment: *job-environment
+  depends_on:
+    db:
+      condition: service_healthy
+  networks:
+    - backend
+  restart: "no"
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=256m
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  db:
+    image: postgres:16.15-alpine3.24
+    environment:
+      POSTGRES_DB: energy
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?POSTGRES_ADMIN_PASSWORD is required}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?APP_DB_PASSWORD is required}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d energy"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  ingest:
+    <<: *python-job
+    command: ["python", "-m", "energy_pipeline.ingest"]
+    environment:
+      <<: *job-environment
+      DATASET_URL: ${DATASET_URL}
+      DATASET_SHA256: ${DATASET_SHA256}
+      EXPECTED_SOURCE_ROWS: ${EXPECTED_SOURCE_ROWS:-2075259}
+      SOURCE_DIRECTORY: /data/source
+    volumes:
+      - ./data:/data
+    networks:
+      - backend
+      - egress
+
+  transform:
+    build:
+      context: .
+      dockerfile: docker/spark.Dockerfile
+      args:
+        POSTGRES_JDBC_VERSION: "42.7.13"
+        POSTGRES_JDBC_SHA256: "6e0e4cc2d8cae902084f8a2b18728b073a6fd9d1f87c9d8bff8f298c18185b93"
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    command:
+      - --jars
+      - /opt/spark/jars/postgresql.jar
+      - --master
+      - ${SPARK_MASTER:-local[2]}
+      - --driver-memory
+      - 2g
+      - /opt/pipeline/src/energy_pipeline/spark_transform.py
+    environment:
+      <<: *job-environment
+      DB_JDBC_URL: jdbc:postgresql://db:5432/energy?stringtype=unspecified
+      SPARK_JDBC_PARTITIONS: ${SPARK_JDBC_PARTITIONS:-4}
+      SPARK_SQL_SHUFFLE_PARTITIONS: ${SPARK_SQL_SHUFFLE_PARTITIONS:-4}
+      TRANSFORM_VERSION: ${TRANSFORM_VERSION:-1.0.0}
+      PYSPARK_PYTHON: /usr/bin/python3
+      SPARK_LOCAL_DIRS: /tmp/spark
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend
+    restart: "no"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=2g
+      - /opt/spark/work-dir:rw,nosuid,size=256m
+    security_opt:
+      - no-new-privileges:true
+
+  deliver:
+    <<: *python-job
+    command: ["python", "-m", "energy_pipeline.deliver"]
+    environment:
+      <<: *job-environment
+      OUTPUT_DIRECTORY: /output
+      DELIVERY_SCHEMA_VERSION: "1.0.0"
+    volumes:
+      - ./output:/output
+
+  verify:
+    <<: *python-job
+    command: ["python", "-m", "energy_pipeline.verify"]
+    environment:
+      <<: *job-environment
+      OUTPUT_DIRECTORY: /output
+      EXPECTED_SOURCE_ROWS: ${EXPECTED_SOURCE_ROWS:-2075259}
+    volumes:
+      - ./output:/output:ro
+
+  unit-test:
+    build:
+      context: .
+      dockerfile: docker/python.Dockerfile
+      target: test
+    command: ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/unit"]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    security_opt:
+      - no-new-privileges:true
+    profiles: ["test"]
+
+  spark-test:
+    build:
+      context: .
+      dockerfile: docker/spark.Dockerfile
+      args:
+        POSTGRES_JDBC_VERSION: "42.7.13"
+        POSTGRES_JDBC_SHA256: "6e0e4cc2d8cae902084f8a2b18728b073a6fd9d1f87c9d8bff8f298c18185b93"
+    entrypoint: ["/usr/bin/python3"]
+    command: ["-m", "pytest", "-q", "-p", "no:cacheprovider", "tests/spark"]
+    environment:
+      PYTHONPATH: /opt/pipeline/src:/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.9-src.zip
+      SPARK_LOCAL_DIRS: /tmp/spark
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=1g
+      - /opt/spark/work-dir:rw,nosuid,size=256m
+    security_opt:
+      - no-new-privileges:true
+    profiles: ["test"]
+
+volumes:
+  postgres-data:
+
+networks:
+  backend:
+    internal: true
+  egress:
