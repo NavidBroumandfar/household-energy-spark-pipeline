@@ -18,6 +18,8 @@ jobs:
     name: Validate pipeline contracts
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src
 
     steps:
       - name: Check out repository
