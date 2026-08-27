@@ -35,4 +35,4 @@ Maintaining both database tables and output files adds one delivery step, but it
 
 - [x] Define raw, curated, quarantine, mart, and processing-run schemas.
 - [x] Define the Parquet, manifest, and quality-report contract.
-- [ ] Validate the contract with the complete dataset.
+- [x] Validate the contract with the complete dataset.

@@ -10,7 +10,7 @@ Status: complete
 
 ## Milestone 2 - Reproducible batch backbone
 
-Status: complete locally; pending repository publication and review
+Status: complete
 
 - Build isolated Docker services for PostgreSQL, ingestion, PySpark transformation, and delivery.
 - Load and reconcile the complete 2,075,259-row source snapshot.
@@ -22,13 +22,15 @@ Measured evidence from the clean reference run is recorded in [docs/verification
 
 ## Milestone 3 - Final hardening
 
-Status: pending external review
+Status: complete
 
 - Incorporate implementation feedback.
 - Repeat the pipeline from a clean environment and record final evidence.
 - Improve documentation, operational recovery, and known limitations.
 - Complete the technical and personal project reflection.
-- Tag `v1.0.0` and publish the first GitHub release only after final feedback and a clean verification run.
+- Tag `v1.0.0` and publish the first GitHub release after final feedback and a clean verification run.
+
+The clean finalization run and its checksums are recorded in [docs/verification.md](docs/verification.md). The final technical and personal lessons are recorded in [docs/project-retrospective.md](docs/project-retrospective.md).
 
 ## Portfolio extensions
 

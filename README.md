@@ -126,6 +126,7 @@ The manifest connects each file to its source checksum, batch ID, transformation
 | [`docs/architecture.md`](docs/architecture.md) | Boundaries, data flow, quality attributes, and trade-offs |
 | [`docs/runbook.md`](docs/runbook.md) | Operation, recovery, reset, backup, and troubleshooting |
 | [`docs/verification.md`](docs/verification.md) | Measured full-dataset evidence and delivery checksums |
+| [`docs/project-retrospective.md`](docs/project-retrospective.md) | Final technical reflection, lessons learned, and real-time extension strategy |
 | [`docs/decisions/`](docs/decisions/) | Architecture decision records |
 
 ## Useful commands
@@ -148,7 +149,7 @@ GitHub Actions runs fast, deterministic checks on every push and pull request: P
 
 ## Deliberate scope
 
-This repository prepares analytics-ready data. It does not claim to include a forecasting model, dashboard, cloud deployment, scheduler, streaming system, or tested multi-worker Spark cluster. Those are potential extensions only after measured requirements justify them; see the [roadmap](ROADMAP.md).
+This repository prepares analytics-ready data. It does not claim to include a forecasting model, dashboard, cloud deployment, scheduler, streaming system, or tested multi-worker Spark cluster. Those are potential extensions only after measured requirements justify them; see the [roadmap](ROADMAP.md) and [project retrospective](docs/project-retrospective.md).
 
 ## Dataset and attribution
 
